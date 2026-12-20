@@ -110,7 +110,7 @@ jobs:
           $version = & .\dist\ztappclean-install-windows-amd64.exe version
           Write-Output $version
           if ($version -notmatch "windows/amd64") { exit 1 }
-          $doctor = & .\dist\ztappclean-install-windows-amd64.exe doctor
+          $doctor = & .\dist\ztappclean-install-windows-amd64.exe doctor | Out-String
           Write-Output $doctor
           if ($doctor -notmatch "experimental") { exit 1 }
 
