@@ -1,0 +1,137 @@
+name: ZTAppClean
+options:
+  bundleIdPrefix: com.zt
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+targets:
+  ZTAppClean:
+    type: application
+    platform: iOS
+    sources:
+      - path: ZTAppClean
+        excludes:
+          - Resources/Info.plist
+      - path: Shared
+    info:
+      path: ZTAppClean/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: ZTAppClean
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIFileSharingEnabled: true
+        UIBackgroundModes:
+          - audio
+        LSSupportsOpeningDocumentsInPlace: true
+        ITSAppUsesNonExemptEncryption: false
+        NSLocalNetworkUsageDescription: "用于接收 Mac 管理端的局域网指令并转发真机沙盒数据。"
+        NSBonjourServices:
+          - _ztappclean._tcp
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.zt.appclean
+        PRODUCT_NAME: ZTAppClean
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_OBJC_BRIDGING_HEADER: ZTAppClean/Bridge/ZTAppClean-Bridging-Header.h
+        TARGETED_DEVICE_FAMILY: "1,2"
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: 1
+        GENERATE_INFOPLIST_FILE: NO
+        HEADER_SEARCH_PATHS: "$(SRCROOT)/ZTAppClean/Core"
+  ZTAppCleanTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: ZTAppCleanTests
+      - path: ZTAppClean/Core/HDCleanPolicy.m
+      - path: ZTAppClean/Core/HDCleaner.m
+      - path: ZTAppClean/Models/ScanModels.swift
+      - path: ZTAppClean/Models/DirectoryTree.swift
+      - path: ZTAppClean/Models/DeletionStats.swift
+      - path: Shared/L10n.swift
+      - path: Shared/Localization
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.zt.appclean.tests
+        GENERATE_INFOPLIST_FILE: YES
+        GCC_PREPROCESSOR_DEFINITIONS: "ZTAPPCLEAN_TESTING=1 $(inherited)"
+        HEADER_SEARCH_PATHS: "$(SRCROOT)/ZTAppClean/Core"
+        TARGETED_DEVICE_FAMILY: "1,2"
+  ZTAppCleanMac:
+    type: application
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: ZTAppCleanMac
+        excludes:
+          - Resources/Info.plist
+      - path: Shared
+      - path: ZTAppClean/Models/ScanModels.swift
+    info:
+      path: ZTAppCleanMac/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: ZTAppCleanMac
+        CFBundleName: ZTAppCleanMac
+        LSMinimumSystemVersion: "14.0"
+        NSPrincipalClass: NSApplication
+        NSHighResolutionCapable: true
+        LSApplicationCategoryType: public.app-category.utilities
+        NSLocalNetworkUsageDescription: "用于连接 iOS 采集端并发送真机沙盒管理指令。"
+        NSBonjourServices:
+          - _ztappclean._tcp
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.zt.appclean.mac
+        PRODUCT_NAME: ZTAppCleanMac
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        MACOSX_DEPLOYMENT_TARGET: "14.0"
+        GENERATE_INFOPLIST_FILE: NO
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: 1
+  ZTAppCleanMacTests:
+    type: bundle.unit-test
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: ZTAppCleanMacTests
+      - path: ZTAppCleanMac/MacCleanerModel.swift
+      - path: ZTAppClean/Models/ScanModels.swift
+      - path: Shared/BridgeProtocol.swift
+      - path: Shared/L10n.swift
+      - path: Shared/Localization
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.zt.appclean.mac.tests
+        GENERATE_INFOPLIST_FILE: YES
+        MACOSX_DEPLOYMENT_TARGET: "14.0"
+schemes:
+  ZTAppClean:
+    build:
+      targets:
+        ZTAppClean: all
+    test:
+      targets:
+        - ZTAppCleanTests
+  ZTAppCleanMac:
+    build:
+      targets:
+        ZTAppCleanMac: all
+    test:
+      targets:
+        - ZTAppCleanMacTests

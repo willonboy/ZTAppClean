@@ -1,0 +1,153 @@
+name: Release Unsigned IPA and Installer
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  build-ipa:
+    name: Build unsigned iOS IPA
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Build unsigned device app
+        run: |
+          set -euo pipefail
+          DERIVED="$RUNNER_TEMP/ZTAppClean-dd"
+          xcodebuild -project ZTAppClean.xcodeproj -scheme ZTAppClean \
+            -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$DERIVED" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" build
+          APP="$DERIVED/Build/Products/Release-iphoneos/ZTAppClean.app"
+          test -d "$APP"
+          test -f "$APP/ZTAppClean"
+          test -f "$APP/Info.plist"
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          rm -rf "$RUNNER_TEMP/ipa/Payload/ZTAppClean.app"
+          cp -R "$APP" "$RUNNER_TEMP/ipa/Payload/ZTAppClean.app"
+          rm -f "$GITHUB_WORKSPACE/ZTAppClean-unsigned.ipa"
+          (cd "$RUNNER_TEMP/ipa" && /usr/bin/zip -qry "$GITHUB_WORKSPACE/ZTAppClean-unsigned.ipa" Payload)
+          cd "$GITHUB_WORKSPACE"
+          shasum -a 256 ZTAppClean-unsigned.ipa | awk '{print $1 "  ZTAppClean-unsigned.ipa"}' > ZTAppClean-unsigned.ipa.sha256
+          cat ZTAppClean-unsigned.ipa.sha256
+
+      - name: Upload unsigned IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-ipa
+          path: |
+            ZTAppClean-unsigned.ipa
+            ZTAppClean-unsigned.ipa.sha256
+          if-no-files-found: error
+
+  build-cli:
+    name: Test and build CLI binaries
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tools/ztappclean-install
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: tools/ztappclean-install/go.mod
+          cache-dependency-path: tools/ztappclean-install/go.mod
+
+      - name: Test CLI
+        run: go test ./... -count=1
+
+      - name: Build cross-platform binaries
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          CGO_ENABLED=0 GOOS=darwin GOARCH=arm64 go build -trimpath -ldflags "-s -w" -o dist/ztappclean-install-darwin-arm64 .
+          CGO_ENABLED=0 GOOS=darwin GOARCH=amd64 go build -trimpath -ldflags "-s -w" -o dist/ztappclean-install-darwin-amd64 .
+          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w" -o dist/ztappclean-install-windows-amd64.exe .
+          ls -lh dist
+          file dist/*
+
+      - name: Upload CLI artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cli-binaries
+          path: tools/ztappclean-install/dist/*
+          if-no-files-found: error
+
+  smoke-windows:
+    name: Windows CLI smoke test
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: tools/ztappclean-install
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: tools/ztappclean-install/go.mod
+          cache-dependency-path: tools/ztappclean-install/go.mod
+
+      - name: Test CLI on Windows
+        run: go test ./... -count=1
+
+      - name: Run Windows binary smoke test
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          go build -trimpath -ldflags "-s -w" -o dist/ztappclean-install-windows-amd64.exe .
+          $version = & .\dist\ztappclean-install-windows-amd64.exe version
+          Write-Output $version
+          if ($version -notmatch "windows/amd64") { exit 1 }
+          $doctor = & .\dist\ztappclean-install-windows-amd64.exe doctor
+          Write-Output $doctor
+          if ($doctor -notmatch "experimental") { exit 1 }
+
+  release:
+    name: Publish tag release
+    if: startsWith(github.ref, 'refs/tags/')
+    permissions:
+      contents: write
+    needs:
+      - build-ipa
+      - build-cli
+      - smoke-windows
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release
+          merge-multiple: true
+
+      - name: Generate checksums
+        run: |
+          set -euo pipefail
+          cd release
+          rm -f SHA256SUMS
+          sha256sum ZTAppClean-unsigned.ipa ZTAppClean-unsigned.ipa.sha256 \
+            ztappclean-install-darwin-arm64 \
+            ztappclean-install-darwin-amd64 \
+            ztappclean-install-windows-amd64.exe > SHA256SUMS
+          cat SHA256SUMS
+
+      - name: Upload release assets
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            release/ZTAppClean-unsigned.ipa
+            release/ZTAppClean-unsigned.ipa.sha256
+            release/ztappclean-install-darwin-arm64
+            release/ztappclean-install-darwin-amd64
+            release/ztappclean-install-windows-amd64.exe
+            release/SHA256SUMS

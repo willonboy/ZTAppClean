@@ -1,0 +1,857 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		040F57CBC3D1F3A02C6C6420 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8DAFD49DA7C5CFC7FC17EB49 /* Assets.xcassets */; };
+		053F6506A2AC3C27A2773FB1 /* DeletionStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = 294BD3025862D43ED576F806 /* DeletionStats.swift */; };
+		089D7B3F4A31B80F3A897465 /* ScanModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6108F2EEBBC9B8ABCE2ECE08 /* ScanModels.swift */; };
+		094E1AB7BA47300D21ACBE4E /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = BC22FD72CD92A79FBCEDB5E2 /* Localizable.strings */; };
+		0C0D7235BF01B3D254C3B4DC /* DeletionStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = 294BD3025862D43ED576F806 /* DeletionStats.swift */; };
+		0F23189105622C737718E67E /* ScanModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6108F2EEBBC9B8ABCE2ECE08 /* ScanModels.swift */; };
+		13AB894E7C995DC9A6FD5E8D /* MacCleanerModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA2EA8BE64E698CCCC718C32 /* MacCleanerModel.swift */; };
+		2BC59375857A0EA56D0238AE /* ScanModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6108F2EEBBC9B8ABCE2ECE08 /* ScanModels.swift */; };
+		2E7CA3AB6201760B33B3CBC4 /* HDCleanPolicy.m in Sources */ = {isa = PBXBuildFile; fileRef = 27338A2AD6CFC30954B377B6 /* HDCleanPolicy.m */; };
+		3BB1A37FC73397D5C1AA19CD /* BridgeProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A62AD6A70CE8BF7738045CD /* BridgeProtocol.swift */; };
+		49EE4CEF5FF2B405E2E664D2 /* ZTAppCleanMacApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3438B4300EA765F142802D62 /* ZTAppCleanMacApp.swift */; };
+		4C35B2BAF498B1E00447B9CF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 57FD6C4B8BCB4E2FB3009B23 /* Assets.xcassets */; };
+		54BDECCBD5B0ACB0F1300AC1 /* ServerStatusSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = B87552FEB6DBE57FBA5DBC91 /* ServerStatusSection.swift */; };
+		59F75BBB04911D13C5EA3D20 /* ScanModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6108F2EEBBC9B8ABCE2ECE08 /* ScanModels.swift */; };
+		5B03D24BF30FB6CDC38F2FCF /* HDCleaner.m in Sources */ = {isa = PBXBuildFile; fileRef = 86F79D2A8216AE2E0F0463E6 /* HDCleaner.m */; };
+		5B63BB144C7259E839F589F5 /* ZTAppCleanApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB06A66FB4FEBC8133E9DCB /* ZTAppCleanApp.swift */; };
+		5D23E681C961E95333A92CFE /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 8AD7A17B0E7027C5D3A082A3 /* InfoPlist.strings */; };
+		68FCDEC1520408F12991C36C /* CommandServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = C515CAF528BB22A288C676EA /* CommandServer.swift */; };
+		6E878AA7F0FCACB9DC82E2E6 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = BC22FD72CD92A79FBCEDB5E2 /* Localizable.strings */; };
+		7A4758ED5402C33A6C7D0A36 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = BC22FD72CD92A79FBCEDB5E2 /* Localizable.strings */; };
+		85A09200C588A6999036E3E0 /* LocalizationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19DF0544773B0275A3B91E06 /* LocalizationTests.swift */; };
+		85F896D94BF31AAB2470C486 /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2401106BBA846574432AE6DB /* L10n.swift */; };
+		9880B23C1B46B440D6F6FFA1 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 296AF012759D12EA313B33CD /* InfoPlist.strings */; };
+		997320041BAB3FA5FB05C0CE /* BridgeProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A62AD6A70CE8BF7738045CD /* BridgeProtocol.swift */; };
+		A33E0E2AF9D1822A3D7C4EA2 /* MacClientTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14A0933E79BBA90402E507A4 /* MacClientTests.swift */; };
+		A56ABFF8FBF49FF286923E19 /* DirectoryTree.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28C117040320FEBB1A8342F9 /* DirectoryTree.swift */; };
+		AB04822C66DA8471A0BFE307 /* DirectoryTree.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28C117040320FEBB1A8342F9 /* DirectoryTree.swift */; };
+		ACB14C089ED211C5BE074E04 /* Hotd0gShim.m in Sources */ = {isa = PBXBuildFile; fileRef = AD485B8BA418320324F195EE /* Hotd0gShim.m */; };
+		B0A85DBF7A28AF6B0F21DA57 /* DirectoryTreeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9402E194D40CB86C9331F8E /* DirectoryTreeTests.swift */; };
+		B1BC380623F86B658D579F3D /* CleanerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36A595F9685903B6F736615B /* CleanerViewModel.swift */; };
+		B51A775F24E4C7E925C8F039 /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2401106BBA846574432AE6DB /* L10n.swift */; };
+		B6B49B097A2A80726524E16E /* ActivityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40FD360DFB1DCBABA092AE22 /* ActivityView.swift */; };
+		B8C601A5BF536BA50D983271 /* BridgeProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A62AD6A70CE8BF7738045CD /* BridgeProtocol.swift */; };
+		BA33B7169C83E45CC1D6B2CA /* HDCleaner.m in Sources */ = {isa = PBXBuildFile; fileRef = 86F79D2A8216AE2E0F0463E6 /* HDCleaner.m */; };
+		CB8BA600E30B16B32FF935C0 /* DeletionStatsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7769ED6A2EAC505EE8E74B3C /* DeletionStatsTests.swift */; };
+		CD5CD8115C4640B15845B2B0 /* HDCleanPolicy.m in Sources */ = {isa = PBXBuildFile; fileRef = 27338A2AD6CFC30954B377B6 /* HDCleanPolicy.m */; };
+		CE955B6024C40D372DC96D22 /* HDCleanPolicyTests.m in Sources */ = {isa = PBXBuildFile; fileRef = E99F9F0A959862D534FCE006 /* HDCleanPolicyTests.m */; };
+		CF99ACCF02FD52B74DC51883 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9ABFC88D28F7809E724BE46D /* ContentView.swift */; };
+		D854556D93CB3F7E439C6CE4 /* MacContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46225262AE834EDFDBC5D5AF /* MacContentView.swift */; };
+		DA0B983D0F05FEAEB9347FBC /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = BC22FD72CD92A79FBCEDB5E2 /* Localizable.strings */; };
+		DA54D6717AAFDEABB453F2DA /* DirectoryViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = E26477ED3BA48B656D17F163 /* DirectoryViews.swift */; };
+		DC01CDCB41B32A7143C44CC1 /* MacCleanerModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA2EA8BE64E698CCCC718C32 /* MacCleanerModel.swift */; };
+		DC244C7F485058619091C737 /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2401106BBA846574432AE6DB /* L10n.swift */; };
+		F183BDB05E4C005644DF254B /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2401106BBA846574432AE6DB /* L10n.swift */; };
+		F4632FA3F8731D77773A3F3B /* LocalizationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93AE7301F86A1CCFA2E89EF1 /* LocalizationTests.swift */; };
+		FA41C7574FDCC54DC7A65017 /* HDCleanerTests.m in Sources */ = {isa = PBXBuildFile; fileRef = AE209DF44C43A0B9F175ADE7 /* HDCleanerTests.m */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		119D07709EBDFD3C61DFEFDF /* HDCleaner.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HDCleaner.h; sourceTree = "<group>"; };
+		145A804A3479EC09C985812E /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		14A0933E79BBA90402E507A4 /* MacClientTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacClientTests.swift; sourceTree = "<group>"; };
+		19DF0544773B0275A3B91E06 /* LocalizationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizationTests.swift; sourceTree = "<group>"; };
+		2401106BBA846574432AE6DB /* L10n.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = L10n.swift; sourceTree = "<group>"; };
+		27338A2AD6CFC30954B377B6 /* HDCleanPolicy.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HDCleanPolicy.m; sourceTree = "<group>"; };
+		28C117040320FEBB1A8342F9 /* DirectoryTree.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DirectoryTree.swift; sourceTree = "<group>"; };
+		294BD3025862D43ED576F806 /* DeletionStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeletionStats.swift; sourceTree = "<group>"; };
+		3438B4300EA765F142802D62 /* ZTAppCleanMacApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZTAppCleanMacApp.swift; sourceTree = "<group>"; };
+		36A595F9685903B6F736615B /* CleanerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CleanerViewModel.swift; sourceTree = "<group>"; };
+		38A416810BDF4230071B7823 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		3A62AD6A70CE8BF7738045CD /* BridgeProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BridgeProtocol.swift; sourceTree = "<group>"; };
+		3D80ADBDC02093D757E22134 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		3E49F483C16FD5A3CD50B726 /* Hotd0gShim.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Hotd0gShim.h; sourceTree = "<group>"; };
+		40FD360DFB1DCBABA092AE22 /* ActivityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityView.swift; sourceTree = "<group>"; };
+		46225262AE834EDFDBC5D5AF /* MacContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacContentView.swift; sourceTree = "<group>"; };
+		4B7A87147D4679417DEACE20 /* HDCleanPolicy.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HDCleanPolicy.h; sourceTree = "<group>"; };
+		4BB06A66FB4FEBC8133E9DCB /* ZTAppCleanApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZTAppCleanApp.swift; sourceTree = "<group>"; };
+		57FD6C4B8BCB4E2FB3009B23 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		58F363FFAE4CC5F7F9AAB8D3 /* ZTAppCleanMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ZTAppCleanMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5E50D0209485ADA82036070A /* ZTAppClean.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ZTAppClean.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6108F2EEBBC9B8ABCE2ECE08 /* ScanModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanModels.swift; sourceTree = "<group>"; };
+		7769ED6A2EAC505EE8E74B3C /* DeletionStatsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeletionStatsTests.swift; sourceTree = "<group>"; };
+		7CFD679CFAF8BC55E6FE957F /* ZTAppCleanMacTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ZTAppCleanMacTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		86F79D2A8216AE2E0F0463E6 /* HDCleaner.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HDCleaner.m; sourceTree = "<group>"; };
+		8A2CEE9548A01767E9C8DD7E /* ZTAppCleanTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ZTAppCleanTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		8DAFD49DA7C5CFC7FC17EB49 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		8FB5D141C7AFD74E71CF9C88 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		93AE7301F86A1CCFA2E89EF1 /* LocalizationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizationTests.swift; sourceTree = "<group>"; };
+		9ABFC88D28F7809E724BE46D /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		AD485B8BA418320324F195EE /* Hotd0gShim.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Hotd0gShim.m; sourceTree = "<group>"; };
+		ADAC16D42A05E2C996C3A088 /* ZTAppClean-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "ZTAppClean-Bridging-Header.h"; sourceTree = "<group>"; };
+		AE209DF44C43A0B9F175ADE7 /* HDCleanerTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HDCleanerTests.m; sourceTree = "<group>"; };
+		B87552FEB6DBE57FBA5DBC91 /* ServerStatusSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerStatusSection.swift; sourceTree = "<group>"; };
+		C515CAF528BB22A288C676EA /* CommandServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommandServer.swift; sourceTree = "<group>"; };
+		C9402E194D40CB86C9331F8E /* DirectoryTreeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DirectoryTreeTests.swift; sourceTree = "<group>"; };
+		CFEBAFE66EE3BEC2BB227D79 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		E26477ED3BA48B656D17F163 /* DirectoryViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DirectoryViews.swift; sourceTree = "<group>"; };
+		E99F9F0A959862D534FCE006 /* HDCleanPolicyTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HDCleanPolicyTests.m; sourceTree = "<group>"; };
+		EA2EA8BE64E698CCCC718C32 /* MacCleanerModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacCleanerModel.swift; sourceTree = "<group>"; };
+		FCCB4973981C754C767594C9 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0B752F9C09B8D952A6B9AF9B /* ZTAppCleanTests */ = {
+			isa = PBXGroup;
+			children = (
+				7769ED6A2EAC505EE8E74B3C /* DeletionStatsTests.swift */,
+				C9402E194D40CB86C9331F8E /* DirectoryTreeTests.swift */,
+				AE209DF44C43A0B9F175ADE7 /* HDCleanerTests.m */,
+				E99F9F0A959862D534FCE006 /* HDCleanPolicyTests.m */,
+				19DF0544773B0275A3B91E06 /* LocalizationTests.swift */,
+			);
+			path = ZTAppCleanTests;
+			sourceTree = "<group>";
+		};
+		2E75358785B0DEABAEF39571 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				294BD3025862D43ED576F806 /* DeletionStats.swift */,
+				28C117040320FEBB1A8342F9 /* DirectoryTree.swift */,
+				6108F2EEBBC9B8ABCE2ECE08 /* ScanModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		313B13F0A33DD4BA5CF80E06 /* Network */ = {
+			isa = PBXGroup;
+			children = (
+				C515CAF528BB22A288C676EA /* CommandServer.swift */,
+			);
+			path = Network;
+			sourceTree = "<group>";
+		};
+		36ADE62877FF7AA14F8BE4C6 /* ViewModel */ = {
+			isa = PBXGroup;
+			children = (
+				36A595F9685903B6F736615B /* CleanerViewModel.swift */,
+			);
+			path = ViewModel;
+			sourceTree = "<group>";
+		};
+		372496D86639706A5EF59FB4 /* ZTAppCleanMac */ = {
+			isa = PBXGroup;
+			children = (
+				EA2EA8BE64E698CCCC718C32 /* MacCleanerModel.swift */,
+				46225262AE834EDFDBC5D5AF /* MacContentView.swift */,
+				3438B4300EA765F142802D62 /* ZTAppCleanMacApp.swift */,
+				9E101C48A574ED257AE7403A /* Resources */,
+			);
+			path = ZTAppCleanMac;
+			sourceTree = "<group>";
+		};
+		41EC99407E03FCC589D621E9 /* Bridge */ = {
+			isa = PBXGroup;
+			children = (
+				ADAC16D42A05E2C996C3A088 /* ZTAppClean-Bridging-Header.h */,
+			);
+			path = Bridge;
+			sourceTree = "<group>";
+		};
+		48C555BC58501BD5E4ACFC41 /* ZTAppCleanMacTests */ = {
+			isa = PBXGroup;
+			children = (
+				93AE7301F86A1CCFA2E89EF1 /* LocalizationTests.swift */,
+				14A0933E79BBA90402E507A4 /* MacClientTests.swift */,
+			);
+			path = ZTAppCleanMacTests;
+			sourceTree = "<group>";
+		};
+		4DEA2B119E0D9B74ECA3BC3C /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				119D07709EBDFD3C61DFEFDF /* HDCleaner.h */,
+				86F79D2A8216AE2E0F0463E6 /* HDCleaner.m */,
+				4B7A87147D4679417DEACE20 /* HDCleanPolicy.h */,
+				27338A2AD6CFC30954B377B6 /* HDCleanPolicy.m */,
+				3E49F483C16FD5A3CD50B726 /* Hotd0gShim.h */,
+				AD485B8BA418320324F195EE /* Hotd0gShim.m */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		614591DF3A9D3806433380F3 /* ZTAppClean */ = {
+			isa = PBXGroup;
+			children = (
+				93E91702BB73314C375AA2C1 /* App */,
+				41EC99407E03FCC589D621E9 /* Bridge */,
+				4DEA2B119E0D9B74ECA3BC3C /* Core */,
+				2E75358785B0DEABAEF39571 /* Models */,
+				313B13F0A33DD4BA5CF80E06 /* Network */,
+				CA1EA35997ECB3B27AE0DB8D /* Resources */,
+				36ADE62877FF7AA14F8BE4C6 /* ViewModel */,
+			);
+			path = ZTAppClean;
+			sourceTree = "<group>";
+		};
+		6FAE1C0FC503B084EBC8AB5E /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5E50D0209485ADA82036070A /* ZTAppClean.app */,
+				58F363FFAE4CC5F7F9AAB8D3 /* ZTAppCleanMac.app */,
+				7CFD679CFAF8BC55E6FE957F /* ZTAppCleanMacTests.xctest */,
+				8A2CEE9548A01767E9C8DD7E /* ZTAppCleanTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		85372C6322F4222E081BD297 = {
+			isa = PBXGroup;
+			children = (
+				BDCE59694E086154A6CB557E /* Shared */,
+				614591DF3A9D3806433380F3 /* ZTAppClean */,
+				372496D86639706A5EF59FB4 /* ZTAppCleanMac */,
+				48C555BC58501BD5E4ACFC41 /* ZTAppCleanMacTests */,
+				0B752F9C09B8D952A6B9AF9B /* ZTAppCleanTests */,
+				6FAE1C0FC503B084EBC8AB5E /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		93E91702BB73314C375AA2C1 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				40FD360DFB1DCBABA092AE22 /* ActivityView.swift */,
+				9ABFC88D28F7809E724BE46D /* ContentView.swift */,
+				E26477ED3BA48B656D17F163 /* DirectoryViews.swift */,
+				B87552FEB6DBE57FBA5DBC91 /* ServerStatusSection.swift */,
+				4BB06A66FB4FEBC8133E9DCB /* ZTAppCleanApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		9E101C48A574ED257AE7403A /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				57FD6C4B8BCB4E2FB3009B23 /* Assets.xcassets */,
+				296AF012759D12EA313B33CD /* InfoPlist.strings */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		B1DF80BB05A0ED53874F2F2F /* Localization */ = {
+			isa = PBXGroup;
+			children = (
+				BC22FD72CD92A79FBCEDB5E2 /* Localizable.strings */,
+			);
+			path = Localization;
+			sourceTree = "<group>";
+		};
+		BDCE59694E086154A6CB557E /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				3A62AD6A70CE8BF7738045CD /* BridgeProtocol.swift */,
+				2401106BBA846574432AE6DB /* L10n.swift */,
+				B1DF80BB05A0ED53874F2F2F /* Localization */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		CA1EA35997ECB3B27AE0DB8D /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				8DAFD49DA7C5CFC7FC17EB49 /* Assets.xcassets */,
+				8AD7A17B0E7027C5D3A082A3 /* InfoPlist.strings */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A16DF5541FC653AE7B7C5B80 /* ZTAppClean */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = ECCAF2B030FF25398A4F8796 /* Build configuration list for PBXNativeTarget "ZTAppClean" */;
+			buildPhases = (
+				3273FFA0CBA62BBC11BC0EDE /* Sources */,
+				F51AA164A220D22E1B20AB2E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ZTAppClean;
+			packageProductDependencies = (
+			);
+			productName = ZTAppClean;
+			productReference = 5E50D0209485ADA82036070A /* ZTAppClean.app */;
+			productType = "com.apple.product-type.application";
+		};
+		AA272BD789D22846F5763D72 /* ZTAppCleanMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = ABB6EB18EB1A15BDE29F8EC6 /* Build configuration list for PBXNativeTarget "ZTAppCleanMac" */;
+			buildPhases = (
+				FFFCE806F59896DDA141A8A1 /* Sources */,
+				21E29BC2E3A9669DBCBCD416 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ZTAppCleanMac;
+			packageProductDependencies = (
+			);
+			productName = ZTAppCleanMac;
+			productReference = 58F363FFAE4CC5F7F9AAB8D3 /* ZTAppCleanMac.app */;
+			productType = "com.apple.product-type.application";
+		};
+		F0E269C6FE1BA6A22B2EEDAF /* ZTAppCleanTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CD846D35C5581270245A298E /* Build configuration list for PBXNativeTarget "ZTAppCleanTests" */;
+			buildPhases = (
+				9825427CCF66168D447556E1 /* Sources */,
+				C138E0D735385B10B75FD386 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ZTAppCleanTests;
+			packageProductDependencies = (
+			);
+			productName = ZTAppCleanTests;
+			productReference = 8A2CEE9548A01767E9C8DD7E /* ZTAppCleanTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		FF6E4DDD058C2ABCEFCD9887 /* ZTAppCleanMacTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0FE8C60CFF2509D73A67DEA8 /* Build configuration list for PBXNativeTarget "ZTAppCleanMacTests" */;
+			buildPhases = (
+				545CD899EE2CA7244318B01E /* Sources */,
+				B614E5AE6D73C597E9E3AD5B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ZTAppCleanMacTests;
+			packageProductDependencies = (
+			);
+			productName = ZTAppCleanMacTests;
+			productReference = 7CFD679CFAF8BC55E6FE957F /* ZTAppCleanMacTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		1A7FD45153F9765BEB9B34BE /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					A16DF5541FC653AE7B7C5B80 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					AA272BD789D22846F5763D72 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					F0E269C6FE1BA6A22B2EEDAF = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					FF6E4DDD058C2ABCEFCD9887 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 36E6C0087528CBB4475A345F /* Build configuration list for PBXProject "ZTAppClean" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+				"zh-Hans",
+			);
+			mainGroup = 85372C6322F4222E081BD297;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A16DF5541FC653AE7B7C5B80 /* ZTAppClean */,
+				AA272BD789D22846F5763D72 /* ZTAppCleanMac */,
+				FF6E4DDD058C2ABCEFCD9887 /* ZTAppCleanMacTests */,
+				F0E269C6FE1BA6A22B2EEDAF /* ZTAppCleanTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		21E29BC2E3A9669DBCBCD416 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4C35B2BAF498B1E00447B9CF /* Assets.xcassets in Resources */,
+				9880B23C1B46B440D6F6FFA1 /* InfoPlist.strings in Resources */,
+				DA0B983D0F05FEAEB9347FBC /* Localizable.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B614E5AE6D73C597E9E3AD5B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6E878AA7F0FCACB9DC82E2E6 /* Localizable.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C138E0D735385B10B75FD386 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7A4758ED5402C33A6C7D0A36 /* Localizable.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F51AA164A220D22E1B20AB2E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				040F57CBC3D1F3A02C6C6420 /* Assets.xcassets in Resources */,
+				5D23E681C961E95333A92CFE /* InfoPlist.strings in Resources */,
+				094E1AB7BA47300D21ACBE4E /* Localizable.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3273FFA0CBA62BBC11BC0EDE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B6B49B097A2A80726524E16E /* ActivityView.swift in Sources */,
+				997320041BAB3FA5FB05C0CE /* BridgeProtocol.swift in Sources */,
+				B1BC380623F86B658D579F3D /* CleanerViewModel.swift in Sources */,
+				68FCDEC1520408F12991C36C /* CommandServer.swift in Sources */,
+				CF99ACCF02FD52B74DC51883 /* ContentView.swift in Sources */,
+				053F6506A2AC3C27A2773FB1 /* DeletionStats.swift in Sources */,
+				AB04822C66DA8471A0BFE307 /* DirectoryTree.swift in Sources */,
+				DA54D6717AAFDEABB453F2DA /* DirectoryViews.swift in Sources */,
+				2E7CA3AB6201760B33B3CBC4 /* HDCleanPolicy.m in Sources */,
+				BA33B7169C83E45CC1D6B2CA /* HDCleaner.m in Sources */,
+				ACB14C089ED211C5BE074E04 /* Hotd0gShim.m in Sources */,
+				F183BDB05E4C005644DF254B /* L10n.swift in Sources */,
+				0F23189105622C737718E67E /* ScanModels.swift in Sources */,
+				54BDECCBD5B0ACB0F1300AC1 /* ServerStatusSection.swift in Sources */,
+				5B63BB144C7259E839F589F5 /* ZTAppCleanApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		545CD899EE2CA7244318B01E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3BB1A37FC73397D5C1AA19CD /* BridgeProtocol.swift in Sources */,
+				B51A775F24E4C7E925C8F039 /* L10n.swift in Sources */,
+				F4632FA3F8731D77773A3F3B /* LocalizationTests.swift in Sources */,
+				DC01CDCB41B32A7143C44CC1 /* MacCleanerModel.swift in Sources */,
+				A33E0E2AF9D1822A3D7C4EA2 /* MacClientTests.swift in Sources */,
+				59F75BBB04911D13C5EA3D20 /* ScanModels.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9825427CCF66168D447556E1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0C0D7235BF01B3D254C3B4DC /* DeletionStats.swift in Sources */,
+				CB8BA600E30B16B32FF935C0 /* DeletionStatsTests.swift in Sources */,
+				A56ABFF8FBF49FF286923E19 /* DirectoryTree.swift in Sources */,
+				B0A85DBF7A28AF6B0F21DA57 /* DirectoryTreeTests.swift in Sources */,
+				CD5CD8115C4640B15845B2B0 /* HDCleanPolicy.m in Sources */,
+				CE955B6024C40D372DC96D22 /* HDCleanPolicyTests.m in Sources */,
+				5B03D24BF30FB6CDC38F2FCF /* HDCleaner.m in Sources */,
+				FA41C7574FDCC54DC7A65017 /* HDCleanerTests.m in Sources */,
+				DC244C7F485058619091C737 /* L10n.swift in Sources */,
+				85A09200C588A6999036E3E0 /* LocalizationTests.swift in Sources */,
+				2BC59375857A0EA56D0238AE /* ScanModels.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FFFCE806F59896DDA141A8A1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B8C601A5BF536BA50D983271 /* BridgeProtocol.swift in Sources */,
+				85F896D94BF31AAB2470C486 /* L10n.swift in Sources */,
+				13AB894E7C995DC9A6FD5E8D /* MacCleanerModel.swift in Sources */,
+				D854556D93CB3F7E439C6CE4 /* MacContentView.swift in Sources */,
+				089D7B3F4A31B80F3A897465 /* ScanModels.swift in Sources */,
+				49EE4CEF5FF2B405E2E664D2 /* ZTAppCleanMacApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		296AF012759D12EA313B33CD /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				CFEBAFE66EE3BEC2BB227D79 /* en */,
+				8FB5D141C7AFD74E71CF9C88 /* zh-Hans */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+		8AD7A17B0E7027C5D3A082A3 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				145A804A3479EC09C985812E /* en */,
+				FCCB4973981C754C767594C9 /* zh-Hans */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+		BC22FD72CD92A79FBCEDB5E2 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				38A416810BDF4230071B7823 /* en */,
+				3D80ADBDC02093D757E22134 /* zh-Hans */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		139BD5CCA363760D7D6FCFE3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zt.appclean.mac.tests;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		1BF68F19F41448D9395EBDD5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GCC_PREPROCESSOR_DEFINITIONS = "ZTAPPCLEAN_TESTING=1 $(inherited)";
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/ZTAppClean/Core";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.zt.appclean.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		3363006F15AAEB3B6F8B55F3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/ZTAppClean/Core";
+				INFOPLIST_FILE = ZTAppClean/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zt.appclean;
+				PRODUCT_NAME = ZTAppClean;
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = "ZTAppClean/Bridge/ZTAppClean-Bridging-Header.h";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		362557E88A2AF272AFEB04A5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/ZTAppClean/Core";
+				INFOPLIST_FILE = ZTAppClean/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zt.appclean;
+				PRODUCT_NAME = ZTAppClean;
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = "ZTAppClean/Bridge/ZTAppClean-Bridging-Header.h";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		373EAB1443FC2A1998629974 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		4A7E84B0195A22E996B638F1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GCC_PREPROCESSOR_DEFINITIONS = "ZTAPPCLEAN_TESTING=1 $(inherited)";
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/ZTAppClean/Core";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.zt.appclean.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		8A97D7435F5AB3FFBC81B566 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zt.appclean.mac.tests;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		96F7AE5D8E857E61FD551D13 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ZTAppCleanMac/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zt.appclean.mac;
+				PRODUCT_NAME = ZTAppCleanMac;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		9A1472B1AD71AA1A069DB545 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		C1D6304C214784C1A215B35F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ZTAppCleanMac/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zt.appclean.mac;
+				PRODUCT_NAME = ZTAppCleanMac;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0FE8C60CFF2509D73A67DEA8 /* Build configuration list for PBXNativeTarget "ZTAppCleanMacTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				139BD5CCA363760D7D6FCFE3 /* Debug */,
+				8A97D7435F5AB3FFBC81B566 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		36E6C0087528CBB4475A345F /* Build configuration list for PBXProject "ZTAppClean" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				373EAB1443FC2A1998629974 /* Debug */,
+				9A1472B1AD71AA1A069DB545 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		ABB6EB18EB1A15BDE29F8EC6 /* Build configuration list for PBXNativeTarget "ZTAppCleanMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C1D6304C214784C1A215B35F /* Debug */,
+				96F7AE5D8E857E61FD551D13 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CD846D35C5581270245A298E /* Build configuration list for PBXNativeTarget "ZTAppCleanTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1BF68F19F41448D9395EBDD5 /* Debug */,
+				4A7E84B0195A22E996B638F1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		ECCAF2B030FF25398A4F8796 /* Build configuration list for PBXNativeTarget "ZTAppClean" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3363006F15AAEB3B6F8B55F3 /* Debug */,
+				362557E88A2AF272AFEB04A5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 1A7FD45153F9765BEB9B34BE /* Project object */;
+}
