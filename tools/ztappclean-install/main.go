@@ -235,7 +235,7 @@ func (a *installer) printUsage(w io.Writer) {
   ztappclean-install version
 
 关键说明：
-  - login 必须在可交互终端中由用户本人输入 Apple ID 密码与双重认证验证码；
+  - login 必须在可交互终端中由用户本人输入 Apple ID 密码与登录验证码；
     本工具不接收密码参数，也不会把密码发给 AI 或写入日志。
   - 免费 Apple ID 的签名有效期为 7 天，请到期前运行 refresh 续签。
   - 首次使用需要在 iPhone 上信任电脑、开启开发者模式，并在
@@ -736,13 +736,13 @@ func (a *installer) cmdLogin(args []string) error {
 	}
 	email := fs.Lookup("apple-id").Value.String()
 	if !a.stdinTTY() {
-		return fail(exitNeedsLogin, "login 必须在可交互终端中由用户本人执行（密码和 2FA 验证码只能由用户直接输入）：\n  ztappclean-install login --apple-id <邮箱>")
+		return fail(exitNeedsLogin, "login 必须在可交互终端中由用户本人执行（密码和登录验证码只能由用户直接输入）：\n  ztappclean-install login --apple-id <邮箱>")
 	}
 	cider, err := a.ensureCider(false)
 	if err != nil {
 		return err
 	}
-	a.logf("将调用 cider account login；输入 Apple ID 密码与 2FA 时不会显示密码，本工具不会保存密码。")
+	a.logf("将调用 cider account login；输入 Apple ID 密码与登录验证码时不会显示密码，本工具不会保存密码。")
 	if err := a.runner.Run(cider, loginArgs(email)...); err != nil {
 		return fail(exitNeedsLogin, "Apple ID 登录失败: %v", err)
 	}
