@@ -17,7 +17,6 @@ import (
 const (
 	releaseRepository          = "willonboy/SodaClean"
 	defaultReleaseAPIURL       = "https://api.github.com/repos/" + releaseRepository + "/releases/latest"
-	legacyReleaseIPAFile       = "ZTAppClean-unsigned.ipa"
 	maxReleaseResponseBytes    = 2 << 20
 	maxReleaseChecksumBytes    = 64 << 10
 	releaseRequestTimeout      = 60 * time.Second
@@ -91,19 +90,9 @@ func validReleaseAssetURL(rawURL string) bool {
 }
 
 func selectReleaseIPAAsset(assets []githubReleaseAsset) (githubReleaseAsset, bool) {
-	for _, preferred := range []string{defaultIPAFile, legacyReleaseIPAFile} {
-		for _, asset := range assets {
-			name, ok := safeReleaseAssetName(asset.Name)
-			if !ok || !strings.EqualFold(name, preferred) || !validReleaseAssetURL(asset.BrowserDownloadURL) {
-				continue
-			}
-			asset.Name = name
-			return asset, true
-		}
-	}
 	for _, asset := range assets {
 		name, ok := safeReleaseAssetName(asset.Name)
-		if !ok || !strings.HasSuffix(strings.ToLower(name), ".ipa") || !validReleaseAssetURL(asset.BrowserDownloadURL) {
+		if !ok || !strings.EqualFold(name, defaultIPAFile) || !validReleaseAssetURL(asset.BrowserDownloadURL) {
 			continue
 		}
 		asset.Name = name

@@ -46,7 +46,7 @@
    mv sodaclean-install-darwin-arm64 sodaclean-install
    ```
 
-2. 无需预先下载 IPA：`install` 默认会自动获取当前 GitHub 仓库最新正式 Release 的未签名 IPA 并校验 SHA256；如需离线安装或指定特定构建，可手动下载 `SodaClean-unsigned.ipa`（或旧版 `ZTAppClean-unsigned.ipa`）后使用 `--ipa`。
+2. 无需预先下载 IPA：`install` 默认会自动获取当前 GitHub 仓库最新正式 Release 的未签名 IPA 并校验 SHA256；如需离线安装或指定特定构建，可手动下载 `SodaClean-unsigned.ipa` 后使用 `--ipa`。
 3. 用支持 USB 数据传输的数据线连接 iPhone/iPad，解锁屏幕；如果手机弹出“信任此电脑”，点“信任”并输入锁屏密码。
 4. 确保手机已开启开发者模式：进入“设置 > 隐私与安全性 > 开发者模式”，按提示开启并重启。若尚未显示该菜单，请先执行后面的 `install` 或 `trust`，待系统提示后再开启。
 5. 若通过浏览器下载的 CLI 被 macOS 拦截并提示无法验证开发者，可在“系统设置 > 隐私与安全性”中允许打开，或由用户确认文件来源可信后执行 `xattr -dr com.apple.quarantine sodaclean-install`。CLI 不会要求安装 Xcode、Command Line Tools 或 Homebrew；`setup` 自动下载的 `cider` 不经过浏览器 quarantine，不会触发该提示。
@@ -81,7 +81,7 @@
 - `login` 只做交互式登录，**不接收密码命令行参数**。CLI 不保存密码，只由 `cider` 保存登录 token；密码输入不会显示在屏幕上。
 - 如果账号下有多个 Team，可在 `install` 时附加 `--team-id <TEAM_ID>`，或先执行 `./sodaclean-install team --team-id <TEAM_ID>` 选择并记住 Team。免费账号通常只有一个个人 Team。
 - 如果连接了多台设备，用 `--udid <UDID>` 指定目标；`doctor` 会列出当前发现的所有设备 UDID。
-- `install` 未指定 IPA 时会读取 `https://api.github.com/repos/willonboy/SodaClean/releases/latest`，选择最新正式 Release 的未签名 IPA（优先 `SodaClean-unsigned.ipa`，兼容旧版 `ZTAppClean-unsigned.ipa`），从资产 digest、`.sha256` 文件或 `SHA256SUMS` 获取 SHA256 并校验后缓存到本机数据目录；校验不通过或缺少校验值会拒绝安装。
+- `install` 未指定 IPA 时会读取 `https://api.github.com/repos/willonboy/SodaClean/releases/latest`，选择最新正式 Release 的未签名 IPA `SodaClean-unsigned.ipa`，从资产 digest、`.sha256` 文件或 `SHA256SUMS` 获取 SHA256 并校验后缓存到本机数据目录；校验不通过或缺少校验值会拒绝安装。
 - 需要手动覆盖时，可指定本地文件、下载地址或期望哈希：
 
   ```sh

@@ -77,7 +77,7 @@ description: 在不安装完整 Xcode 的情况下，使用用户自己的 Apple
 <CLI> install
 ```
 
-- 默认会查询 `https://api.github.com/repos/willonboy/SodaClean/releases/latest`，选择最新正式 Release 的未签名 IPA（优先 `SodaClean-unsigned.ipa`，兼容旧版 `ZTAppClean-unsigned.ipa`），从资产 digest、`.sha256` 或 `SHA256SUMS` 读取并校验 SHA256 后下载缓存；缺少校验值或校验失败会拒绝安装。
+- 默认会查询 `https://api.github.com/repos/willonboy/SodaClean/releases/latest`，选择最新正式 Release 的未签名 IPA `SodaClean-unsigned.ipa`，从资产 digest、`.sha256` 或 `SHA256SUMS` 读取并校验 SHA256 后下载缓存；缺少校验值或校验失败会拒绝安装。
 - 仅在用户明确需要离线或指定特定构建时，才手动下载并覆盖 IPA 来源。
 - 可选参数：
   - `--ipa <路径>`：使用用户已下载的本地 IPA。

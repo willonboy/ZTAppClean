@@ -65,24 +65,31 @@ func TestResolveIPADefaultsToLatestReleaseDigest(t *testing.T) {
 	}
 }
 
-func TestResolveIPALatestSupportsLegacyAssetAndChecksumAsset(t *testing.T) {
-	payload := []byte("legacy-release-ipa")
+func TestResolveIPALatestSupportsChecksumAssetAndRejectsLegacyName(t *testing.T) {
+	payload := []byte("checksum-release-ipa")
 	sum := sha256Hex(payload)
 	var server *httptest.Server
 	server = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case "/releases/latest":
 			_ = json.NewEncoder(w).Encode(githubRelease{
+				TagName: "v1.2.5",
+				Assets: []githubReleaseAsset{
+					{Name: "SodaClean-unsigned.ipa", BrowserDownloadURL: server.URL + "/download/SodaClean-unsigned.ipa"},
+					{Name: "SodaClean-unsigned.ipa.sha256", BrowserDownloadURL: server.URL + "/download/SodaClean-unsigned.ipa.sha256"},
+				},
+			})
+		case "/download/SodaClean-unsigned.ipa.sha256":
+			_, _ = w.Write([]byte(sum + "  SodaClean-unsigned.ipa\n"))
+		case "/download/SodaClean-unsigned.ipa":
+			_, _ = w.Write(payload)
+		case "/releases/legacy":
+			_ = json.NewEncoder(w).Encode(githubRelease{
 				TagName: "v1.0.0",
 				Assets: []githubReleaseAsset{
 					{Name: "ZTAppClean-unsigned.ipa", BrowserDownloadURL: server.URL + "/download/ZTAppClean-unsigned.ipa"},
-					{Name: "ZTAppClean-unsigned.ipa.sha256", BrowserDownloadURL: server.URL + "/download/ZTAppClean-unsigned.ipa.sha256"},
 				},
 			})
-		case "/download/ZTAppClean-unsigned.ipa.sha256":
-			_, _ = w.Write([]byte(sum + "  ZTAppClean-unsigned.ipa\n"))
-		case "/download/ZTAppClean-unsigned.ipa":
-			_, _ = w.Write(payload)
 		default:
 			http.NotFound(w, r)
 		}
@@ -93,10 +100,15 @@ func TestResolveIPALatestSupportsLegacyAssetAndChecksumAsset(t *testing.T) {
 	a.releaseAPIURL = server.URL + "/releases/latest"
 	path, _, gotSHA, err := a.resolveIPA("", "", "")
 	if err != nil {
-		t.Fatalf("resolveIPA legacy release failed: %v", err)
+		t.Fatalf("resolveIPA checksum asset failed: %v", err)
 	}
-	if filepath.Base(path) != "ZTAppClean-unsigned.ipa" || gotSHA != sum {
-		t.Fatalf("unexpected legacy result: path=%q sha=%q", path, gotSHA)
+	if filepath.Base(path) != "SodaClean-unsigned.ipa" || gotSHA != sum {
+		t.Fatalf("unexpected checksum result: path=%q sha=%q", path, gotSHA)
+	}
+
+	a.releaseAPIURL = server.URL + "/releases/legacy"
+	if _, _, _, err := a.resolveIPA("", "", ""); err == nil || !strings.Contains(err.Error(), "没有找到未签名 IPA") {
+		t.Fatalf("legacy IPA name must not be accepted: %v", err)
 	}
 }
 
