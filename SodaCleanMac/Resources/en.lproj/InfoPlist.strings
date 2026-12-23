@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "SodaClean Mac";
+"CFBundleName" = "SodaClean Mac";
+"NSLocalNetworkUsageDescription" = "Used to connect to the iOS collector and send sandbox management commands to the device.";

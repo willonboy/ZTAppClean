@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/willonboy/SodaClean/blob/master/rules/schema.json",
+  "title": "SodaClean Safety Rule File",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "bundleId",
+    "updatedAt",
+    "rules"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "bundleId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]*$",
+      "maxLength": 255,
+      "description": "Must match the file name without the .json suffix."
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date"
+    },
+    "source": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 512,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "path",
+          "match",
+          "action"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*$",
+            "maxLength": 128
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "description": "Path relative to the container root. Absolute paths, traversal components and empty components are rejected at runtime."
+          },
+          "match": {
+            "enum": [
+              "exact",
+              "prefix",
+              "glob",
+              "regex"
+            ]
+          },
+          "action": {
+            "enum": [
+              "allow",
+              "deny",
+              "review"
+            ]
+          },
+          "category": {
+            "enum": [
+              "cache",
+              "temp",
+              "log",
+              "thumbnail",
+              "media",
+              "database",
+              "other"
+            ]
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "verifiedAt": {
+            "type": "string",
+            "format": "date"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date"
+          },
+          "source": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        }
+      }
+    }
+  }
+}

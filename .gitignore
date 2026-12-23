@@ -6,3 +6,7 @@ build/
 *.xcresult
 
 Promo/
+tools/sodaclean-install-gui/bundle/*.exe
+tools/sodaclean-install-gui/rsrc_windows_*.syso
+tools/sodaclean-install-gui/dist/
+dist/

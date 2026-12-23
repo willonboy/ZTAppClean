@@ -1,6 +1,6 @@
 //
 //  BridgeProtocol.swift
-//  ZTAppClean
+//  SodaClean
 //
 //  Created by zt on 2026/12/17.
 //
@@ -8,13 +8,18 @@
 import Foundation
 
 enum BridgeProtocol {
-    static let bonjourServiceType = "_ztappclean._tcp"
+    static let bonjourServiceType = "_sodaclean._tcp"
     static let defaultPort: UInt16 = 18787
+    static let protocolVersion = 2
     static let maxFrameBytes = 96 * 1024 * 1024
 
-    static func encodeLine(_ object: [String: Any]) -> Data? {
+    static func encodeObject(_ object: [String: Any]) -> Data? {
         guard JSONSerialization.isValidJSONObject(object) else { return nil }
-        guard var data = try? JSONSerialization.data(withJSONObject: object, options: []) else { return nil }
+        return try? JSONSerialization.data(withJSONObject: object, options: [])
+    }
+
+    static func encodeLine(_ object: [String: Any]) -> Data? {
+        guard var data = encodeObject(object) else { return nil }
         data.append(0x0A)
         return data
     }
@@ -46,6 +51,22 @@ enum BridgeProtocol {
         if let result { object["result"] = result }
         if let error { object["error"] = error }
         return encodeLine(object)
+    }
+
+    static func makeRequestPayload(id: String = UUID().uuidString,
+                                   command: String,
+                                   params: [String: Any] = [:]) -> Data? {
+        encodeObject(["id": id, "command": command, "params": params])
+    }
+
+    static func makeResponsePayload(id: String,
+                                    ok: Bool,
+                                    result: [String: Any]? = nil,
+                                    error: String? = nil) -> Data? {
+        var object: [String: Any] = ["id": id, "ok": ok]
+        if let result { object["result"] = result }
+        if let error { object["error"] = error }
+        return encodeObject(object)
     }
 
     static func string(_ dict: [String: Any], _ key: String) -> String {

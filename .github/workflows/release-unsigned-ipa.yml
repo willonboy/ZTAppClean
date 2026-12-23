@@ -22,33 +22,33 @@ jobs:
       - name: Build unsigned device app
         run: |
           set -euo pipefail
-          DERIVED="$RUNNER_TEMP/ZTAppClean-dd"
-          xcodebuild -project ZTAppClean.xcodeproj -scheme ZTAppClean \
+          DERIVED="$RUNNER_TEMP/SodaClean-dd"
+          xcodebuild -project SodaClean.xcodeproj -scheme SodaClean \
             -configuration Release -sdk iphoneos \
             -destination 'generic/platform=iOS' \
             -derivedDataPath "$DERIVED" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" build
-          APP="$DERIVED/Build/Products/Release-iphoneos/ZTAppClean.app"
+          APP="$DERIVED/Build/Products/Release-iphoneos/SodaClean.app"
           test -d "$APP"
-          test -f "$APP/ZTAppClean"
+          test -f "$APP/SodaClean"
           test -f "$APP/Info.plist"
           mkdir -p "$RUNNER_TEMP/ipa/Payload"
-          rm -rf "$RUNNER_TEMP/ipa/Payload/ZTAppClean.app"
-          cp -R "$APP" "$RUNNER_TEMP/ipa/Payload/ZTAppClean.app"
-          rm -f "$GITHUB_WORKSPACE/ZTAppClean-unsigned.ipa"
-          (cd "$RUNNER_TEMP/ipa" && /usr/bin/zip -qry "$GITHUB_WORKSPACE/ZTAppClean-unsigned.ipa" Payload)
+          rm -rf "$RUNNER_TEMP/ipa/Payload/SodaClean.app"
+          cp -R "$APP" "$RUNNER_TEMP/ipa/Payload/SodaClean.app"
+          rm -f "$GITHUB_WORKSPACE/SodaClean-unsigned.ipa"
+          (cd "$RUNNER_TEMP/ipa" && /usr/bin/zip -qry "$GITHUB_WORKSPACE/SodaClean-unsigned.ipa" Payload)
           cd "$GITHUB_WORKSPACE"
-          shasum -a 256 ZTAppClean-unsigned.ipa | awk '{print $1 "  ZTAppClean-unsigned.ipa"}' > ZTAppClean-unsigned.ipa.sha256
-          cat ZTAppClean-unsigned.ipa.sha256
+          shasum -a 256 SodaClean-unsigned.ipa | awk '{print $1 "  SodaClean-unsigned.ipa"}' > SodaClean-unsigned.ipa.sha256
+          cat SodaClean-unsigned.ipa.sha256
 
       - name: Upload unsigned IPA artifact
         uses: actions/upload-artifact@v4
         with:
           name: unsigned-ipa
           path: |
-            ZTAppClean-unsigned.ipa
-            ZTAppClean-unsigned.ipa.sha256
+            SodaClean-unsigned.ipa
+            SodaClean-unsigned.ipa.sha256
           if-no-files-found: error
 
   build-cli:
@@ -56,14 +56,14 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: tools/ztappclean-install
+        working-directory: tools/sodaclean-install
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-go@v5
         with:
-          go-version-file: tools/ztappclean-install/go.mod
-          cache-dependency-path: tools/ztappclean-install/go.mod
+          go-version-file: tools/sodaclean-install/go.mod
+          cache-dependency-path: tools/sodaclean-install/go.mod
 
       - name: Test CLI
         run: go test ./... -count=1
@@ -72,9 +72,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist
-          CGO_ENABLED=0 GOOS=darwin GOARCH=arm64 go build -trimpath -ldflags "-s -w" -o dist/ztappclean-install-darwin-arm64 .
-          CGO_ENABLED=0 GOOS=darwin GOARCH=amd64 go build -trimpath -ldflags "-s -w" -o dist/ztappclean-install-darwin-amd64 .
-          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w" -o dist/ztappclean-install-windows-amd64.exe .
+          CGO_ENABLED=0 GOOS=darwin GOARCH=arm64 go build -trimpath -ldflags "-s -w" -o dist/sodaclean-install-darwin-arm64 .
+          CGO_ENABLED=0 GOOS=darwin GOARCH=amd64 go build -trimpath -ldflags "-s -w" -o dist/sodaclean-install-darwin-amd64 .
+          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w" -o dist/sodaclean-install-windows-amd64.exe .
           ls -lh dist
           file dist/*
 
@@ -82,7 +82,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: cli-binaries
-          path: tools/ztappclean-install/dist/*
+          path: tools/sodaclean-install/dist/*
           if-no-files-found: error
 
   smoke-windows:
@@ -90,14 +90,14 @@ jobs:
     runs-on: windows-latest
     defaults:
       run:
-        working-directory: tools/ztappclean-install
+        working-directory: tools/sodaclean-install
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-go@v5
         with:
-          go-version-file: tools/ztappclean-install/go.mod
-          cache-dependency-path: tools/ztappclean-install/go.mod
+          go-version-file: tools/sodaclean-install/go.mod
+          cache-dependency-path: tools/sodaclean-install/go.mod
 
       - name: Test CLI on Windows
         run: go test ./... -count=1
@@ -106,13 +106,80 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
-          go build -trimpath -ldflags "-s -w" -o dist/ztappclean-install-windows-amd64.exe .
-          $version = & .\dist\ztappclean-install-windows-amd64.exe version
+          go build -trimpath -ldflags "-s -w" -o dist/sodaclean-install-windows-amd64.exe .
+          $version = & .\dist\sodaclean-install-windows-amd64.exe version
           Write-Output $version
           if ($version -notmatch "windows/amd64") { exit 1 }
-          $doctor = & .\dist\ztappclean-install-windows-amd64.exe doctor | Out-String
+          $doctor = & .\dist\sodaclean-install-windows-amd64.exe doctor | Out-String
           Write-Output $doctor
           if ($doctor -notmatch "experimental") { exit 1 }
+
+  build-windows-gui:
+    name: Test and build Windows GUI
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: tools/sodaclean-install-gui/go.mod
+          cache-dependency-path: |
+            tools/sodaclean-install/go.mod
+            tools/sodaclean-install-gui/go.mod
+            tools/sodaclean-install-gui/go.sum
+
+      - name: Build CLI into GUI bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p tools/sodaclean-install-gui/bundle
+          (cd tools/sodaclean-install && CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w" -o ../sodaclean-install-gui/bundle/sodaclean-install-windows-amd64.exe .)
+
+      - name: Test GUI
+        working-directory: tools/sodaclean-install-gui
+        run: go test ./... -count=1
+
+      - name: Vet GUI without WebView2
+        working-directory: tools/sodaclean-install-gui
+        run: go vet -tags "mygo_nowebview,mygo_noinspector" ./...
+
+      - name: Build single-exe Windows GUI
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash tools/sodaclean-install-gui/scripts/build-windows.sh windows-dist
+          test -s windows-dist/SodaClean-Windows-amd64.exe
+          test -s windows-dist/sodaclean-install-windows-amd64.exe
+
+      - name: Smoke test Windows CLI and GUI artifacts
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $cli = ".\windows-dist\sodaclean-install-windows-amd64.exe"
+          $gui = ".\windows-dist\SodaClean-Windows-amd64.exe"
+          if (-not (Test-Path $cli)) { throw "CLI artifact missing" }
+          if (-not (Test-Path $gui)) { throw "GUI artifact missing" }
+          $version = & $cli version
+          Write-Output $version
+          if ($version -notmatch "windows/amd64") { throw "unexpected version output" }
+          $doctorRaw = & $cli doctor --json | Out-String
+          $doctor = $doctorRaw | ConvertFrom-Json
+          if ($doctor.platform -notmatch "^windows/amd64") { throw "unexpected doctor platform" }
+          if ($doctor.supportLevel -ne "experimental") { throw "expected experimental support level" }
+          if ($null -eq $doctor.dependencies) { throw "doctor JSON missing dependencies" }
+          $depsRaw = & $cli deps --json | Out-String
+          $deps = $depsRaw | ConvertFrom-Json
+          if (-not $deps.supported) { throw "deps JSON must report supported on Windows" }
+          if ($deps.dependencies.Count -lt 2) { throw "deps JSON missing entries" }
+          if ((Get-Item $gui).Length -lt 5000000) { throw "GUI executable unexpectedly small" }
+          Write-Output "Windows CLI and GUI smoke test passed"
+
+      - name: Upload Windows GUI artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-gui
+          path: windows-dist/SodaClean-Windows-amd64.exe
+          if-no-files-found: error
 
   release:
     name: Publish tag release
@@ -123,6 +190,7 @@ jobs:
       - build-ipa
       - build-cli
       - smoke-windows
+      - build-windows-gui
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -135,19 +203,21 @@ jobs:
           set -euo pipefail
           cd release
           rm -f SHA256SUMS
-          sha256sum ZTAppClean-unsigned.ipa ZTAppClean-unsigned.ipa.sha256 \
-            ztappclean-install-darwin-arm64 \
-            ztappclean-install-darwin-amd64 \
-            ztappclean-install-windows-amd64.exe > SHA256SUMS
+          sha256sum SodaClean-unsigned.ipa SodaClean-unsigned.ipa.sha256 \
+            SodaClean-Windows-amd64.exe \
+            sodaclean-install-darwin-arm64 \
+            sodaclean-install-darwin-amd64 \
+            sodaclean-install-windows-amd64.exe > SHA256SUMS
           cat SHA256SUMS
 
       - name: Upload release assets
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            release/ZTAppClean-unsigned.ipa
-            release/ZTAppClean-unsigned.ipa.sha256
-            release/ztappclean-install-darwin-arm64
-            release/ztappclean-install-darwin-amd64
-            release/ztappclean-install-windows-amd64.exe
+            release/SodaClean-unsigned.ipa
+            release/SodaClean-unsigned.ipa.sha256
+            release/SodaClean-Windows-amd64.exe
+            release/sodaclean-install-darwin-arm64
+            release/sodaclean-install-darwin-amd64
+            release/sodaclean-install-windows-amd64.exe
             release/SHA256SUMS

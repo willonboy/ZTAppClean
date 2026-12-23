@@ -1,4 +1,4 @@
-name: ZTAppClean
+name: SodaClean
 options:
   bundleIdPrefix: com.zt
   deploymentTarget:
@@ -12,18 +12,18 @@ settings:
     CODE_SIGN_STYLE: Automatic
     DEVELOPMENT_TEAM: ""
 targets:
-  ZTAppClean:
+  SodaClean:
     type: application
     platform: iOS
     sources:
-      - path: ZTAppClean
+      - path: SodaClean
         excludes:
           - Resources/Info.plist
       - path: Shared
     info:
-      path: ZTAppClean/Resources/Info.plist
+      path: SodaClean/Resources/Info.plist
       properties:
-        CFBundleDisplayName: ZTAppClean
+        CFBundleDisplayName: SodaClean
         LSRequiresIPhoneOS: true
         UILaunchScreen: {}
         UIApplicationSceneManifest:
@@ -40,98 +40,154 @@ targets:
           - audio
         LSSupportsOpeningDocumentsInPlace: true
         ITSAppUsesNonExemptEncryption: false
-        NSLocalNetworkUsageDescription: "用于接收 Mac 管理端的局域网指令并转发真机沙盒数据。"
+        NSLocalNetworkUsageDescription: "Used to receive LAN commands from the Mac manager and forward sandbox data from this device."
+        NSCameraUsageDescription: "Used to scan rule source QR codes."
         NSBonjourServices:
-          - _ztappclean._tcp
+          - _sodaclean._tcp
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.zt.appclean
-        PRODUCT_NAME: ZTAppClean
+        PRODUCT_NAME: SodaClean
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        SWIFT_OBJC_BRIDGING_HEADER: ZTAppClean/Bridge/ZTAppClean-Bridging-Header.h
+        SWIFT_OBJC_BRIDGING_HEADER: SodaClean/Bridge/SodaClean-Bridging-Header.h
         TARGETED_DEVICE_FAMILY: "1,2"
         MARKETING_VERSION: "1.0"
         CURRENT_PROJECT_VERSION: 1
         GENERATE_INFOPLIST_FILE: NO
-        HEADER_SEARCH_PATHS: "$(SRCROOT)/ZTAppClean/Core"
-  ZTAppCleanTests:
+        HEADER_SEARCH_PATHS: "$(SRCROOT)/SodaClean/Core"
+  SodaCleanTests:
     type: bundle.unit-test
     platform: iOS
     sources:
-      - path: ZTAppCleanTests
-      - path: ZTAppClean/Core/HDCleanPolicy.m
-      - path: ZTAppClean/Core/HDCleaner.m
-      - path: ZTAppClean/Models/ScanModels.swift
-      - path: ZTAppClean/Models/DirectoryTree.swift
-      - path: ZTAppClean/Models/DeletionStats.swift
+      - path: SodaCleanTests
+      - path: SodaClean/Core/HDCleanPolicy.m
+      - path: SodaClean/Core/HDCleaner.m
+      - path: SodaClean/Models/ScanModels.swift
+      - path: SodaClean/Models/DirectoryTree.swift
+      - path: SodaClean/Models/DeletionStats.swift
       - path: Shared/L10n.swift
       - path: Shared/Localization
+      - path: Shared/BridgeProtocol.swift
+      - path: Shared/Auth
+      - path: Shared/SafetyRules
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.zt.appclean.tests
         GENERATE_INFOPLIST_FILE: YES
-        GCC_PREPROCESSOR_DEFINITIONS: "ZTAPPCLEAN_TESTING=1 $(inherited)"
-        HEADER_SEARCH_PATHS: "$(SRCROOT)/ZTAppClean/Core"
+        GCC_PREPROCESSOR_DEFINITIONS: "SODACLEAN_TESTING=1 $(inherited)"
+        HEADER_SEARCH_PATHS: "$(SRCROOT)/SodaClean/Core"
         TARGETED_DEVICE_FAMILY: "1,2"
-  ZTAppCleanMac:
+  SodaCleanMac:
     type: application
     platform: macOS
     deploymentTarget: "14.0"
     sources:
-      - path: ZTAppCleanMac
+      - path: SodaCleanMac
         excludes:
           - Resources/Info.plist
       - path: Shared
-      - path: ZTAppClean/Models/ScanModels.swift
+      - path: SodaClean/Models/ScanModels.swift
+    preBuildScripts:
+      - name: Bundle Installer CLI
+        basedOnDependencyAnalysis: false
+        script: |
+          set -euo pipefail
+          SRC="$SRCROOT/tools/sodaclean-install"
+          OUT_DIR="${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}"
+          mkdir -p "$OUT_DIR"
+          OUT="$OUT_DIR/sodaclean-install"
+          TMP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/sodaclean-install.XXXXXX")"
+          trap 'rm -rf "$TMP_DIR"' EXIT
+          ARCH_LIST="${ARCHS:-${NATIVE_ARCH:-$(uname -m)}}"
+          SEEN_ARCHS=" "
+          set --
+          for ARCH in $ARCH_LIST; do
+            case "$ARCH" in
+              arm64) GOARCH=arm64 ;;
+              x86_64|amd64) GOARCH=amd64 ;;
+              *) echo "error: Unsupported architecture $ARCH" >&2; exit 1 ;;
+            esac
+            case "$SEEN_ARCHS" in
+              *" $GOARCH "*) continue ;;
+            esac
+            SEEN_ARCHS="${SEEN_ARCHS}${GOARCH} "
+            BIN="$TMP_DIR/sodaclean-install-$GOARCH"
+            if command -v go >/dev/null 2>&1; then
+              CGO_ENABLED=0 GOOS=darwin GOARCH="$GOARCH" go build -C "$SRC" -trimpath -ldflags "-s -w" -o "$BIN" .
+            elif [ -x "$SRC/dist/sodaclean-install-darwin-$GOARCH" ]; then
+              cp "$SRC/dist/sodaclean-install-darwin-$GOARCH" "$BIN"
+            else
+              echo "error: Go toolchain or prebuilt sodaclean-install-darwin-$GOARCH is required" >&2
+              exit 1
+            fi
+            chmod +x "$BIN"
+            set -- "$@" "$BIN"
+          done
+          rm -f "$OUT"
+          if [ "$#" -eq 1 ]; then
+            cp "$1" "$OUT"
+          else
+            /usr/bin/lipo -create -output "$OUT" "$@"
+          fi
+          chmod +x "$OUT"
+          IDENTITY="${EXPANDED_CODE_SIGN_IDENTITY:-}"
+          if [ -z "$IDENTITY" ] || [ "$CODE_SIGNING_ALLOWED" = "NO" ]; then
+            IDENTITY="-"
+          fi
+          /usr/bin/codesign --force --sign "$IDENTITY" --timestamp=none "$OUT" >/dev/null 2>&1 || /usr/bin/codesign --force --sign - "$OUT"
     info:
-      path: ZTAppCleanMac/Resources/Info.plist
+      path: SodaCleanMac/Resources/Info.plist
       properties:
-        CFBundleDisplayName: ZTAppCleanMac
-        CFBundleName: ZTAppCleanMac
+        CFBundleDisplayName: SodaClean Mac
+        CFBundleName: SodaClean Mac
         LSMinimumSystemVersion: "14.0"
         NSPrincipalClass: NSApplication
         NSHighResolutionCapable: true
         LSApplicationCategoryType: public.app-category.utilities
-        NSLocalNetworkUsageDescription: "用于连接 iOS 采集端并发送真机沙盒管理指令。"
+        NSLocalNetworkUsageDescription: "Used to connect to the iOS collector and send sandbox management commands to the device."
         NSBonjourServices:
-          - _ztappclean._tcp
+          - _sodaclean._tcp
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.zt.appclean.mac
-        PRODUCT_NAME: ZTAppCleanMac
+        PRODUCT_NAME: SodaCleanMac
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         MACOSX_DEPLOYMENT_TARGET: "14.0"
         GENERATE_INFOPLIST_FILE: NO
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
         MARKETING_VERSION: "1.0"
         CURRENT_PROJECT_VERSION: 1
-  ZTAppCleanMacTests:
+  SodaCleanMacTests:
     type: bundle.unit-test
     platform: macOS
     deploymentTarget: "14.0"
     sources:
-      - path: ZTAppCleanMacTests
-      - path: ZTAppCleanMac/MacCleanerModel.swift
-      - path: ZTAppClean/Models/ScanModels.swift
+      - path: SodaCleanMacTests
+      - path: SodaCleanMac/MacCleanerModel.swift
+      - path: SodaCleanMac/IOSDeviceSetup.swift
+      - path: SodaClean/Models/ScanModels.swift
       - path: Shared/BridgeProtocol.swift
+      - path: Shared/Auth
       - path: Shared/L10n.swift
       - path: Shared/Localization
+      - path: Shared/SafetyRules
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.zt.appclean.mac.tests
         GENERATE_INFOPLIST_FILE: YES
         MACOSX_DEPLOYMENT_TARGET: "14.0"
 schemes:
-  ZTAppClean:
+  SodaClean:
     build:
       targets:
-        ZTAppClean: all
+        SodaClean: all
     test:
       targets:
-        - ZTAppCleanTests
-  ZTAppCleanMac:
+        - SodaCleanTests
+  SodaCleanMac:
     build:
       targets:
-        ZTAppCleanMac: all
+        SodaCleanMac: all
     test:
       targets:
-        - ZTAppCleanMacTests
+        - SodaCleanMacTests
