@@ -39,7 +39,7 @@
 
 ### 3.1 准备
 
-1. 从 Release 或 CI 的 `cli-binaries` 产物下载 `sodaclean-install-darwin-arm64`（Apple 芯片）或 `sodaclean-install-darwin-amd64`（Intel 芯片），放入某个目录并增加可执行权限：
+1. 从 Release 下载 `sodaclean-install-darwin-arm64`（Apple 芯片）或 `sodaclean-install-darwin-amd64`（Intel 芯片）；如使用手动触发的 CI 构建，可从 `cli-binaries` 产物下载。放入某个目录并增加可执行权限：
 
    ```sh
    chmod +x sodaclean-install-darwin-arm64
@@ -119,6 +119,7 @@
 - 无需手动选择 IPA：安装时会自动获取 GitHub 最新正式 Release 的未签名 IPA 并校验 SHA256；界面不显示或要求填写 Team ID、Bundle ID，应用标识会在首次运行时自动生成并只保存在本机。界面只保留可选的 Apple ID 邮箱设置，Apple ID 仅支持单个账号并可退出登录，选择在线或离线设备后即可安装/重装或一键续签。
 - 点击“打开终端登录”会在系统终端打开生成的脚本并运行 `sodaclean-install login`；Apple ID 密码与验证码只在终端输入，图形界面不提供密码输入框，也不保存凭据。
 - 每台设备的安装记录保存在本机 `~/Library/Application Support/SodaCleanMac/ios-device-installs.json`，离线设备仍会显示到期状态并在主界面提醒到期；在线设备会根据设备实际检测结果显示“已安装”“未安装”或“无法检测安装状态”，本机记录过期不会覆盖真实检测结果。
+- 首次由新 Mac 连接 iOS 采集端时，iPhone 必须解锁并保持苏打清理在前台，在弹出的连接请求中点击允许；配对批准是唯一一次桥接授权，之后这台 Mac 可读取、修改和删除，不再重复弹窗确认。可随时在 iPhone“更多工具 → Mac 管理端接入 → 已授权 Mac”中撤销授权；仅应在可信局域网中使用。
 
 ## 4. 方案 B：Windows（实验性）
 

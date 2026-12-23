@@ -29,6 +29,7 @@
 - [构建与签名](#构建与签名)
 - [免 Xcode 安装（CLI + Skill）](#免-xcode-安装cli--skill)
 - [使用指南](#使用指南)
+- [安全授权](#安全授权)
 - [安全边界与删除策略](#安全边界与删除策略)
 - [数据保存位置](#数据保存位置)
 - [为什么数据清理不提供 CLI 或 MCP](#为什么数据清理不提供-cli-或-mcp)
@@ -46,6 +47,7 @@
 - **自动连接与容器发现**：启动后自动连接 `com.apple.siri.VoiceShortcuts.xpc` 并枚举 App 主容器（仅展示 `/private/var/mobile/Containers/Data/Application` 下的 App 类别沙盒），失败自动重试最多 3 次，仍失败时提供手动重试按钮；首页直接展示按占用排序的应用列表，不默认选中或扫描某个应用。
 - **应用识别**：依次尝试容器元数据、`LSApplicationWorkspace` 本地化名称；受限系统上从容器目录结构（`Saved Application State`、`Preferences`、`SplashBoard`、`HTTPStorages`、`Caches`、`Application Support`）推断 Bundle ID，并映射常见应用中英文名称；无法识别的容器显示 UUID。
 - **应用明细与清理**：点击应用进入目录明细页，集中展示应用维度清理统计、扫描概览、可删除项、导出报告入口与目录树；支持批量删除、快捷删除、导出扫描报告 JSON、导出删除记录与规则草稿，以及导出单个候选目录。
+- **App Group 数据统计**：枚举应用时自动把归属该应用的 App Group 容器附加到应用上，其占用合并计入应用磁盘大小（与 iOS 设置口径一致），并在扫描目录树中作为不可删除的 `App Group` 顶层分组展示，共享缓存与文件同样可查看和清理。
 - **懒加载目录树**：按需展开子目录并加载直接文件，显示符号链接目标、数据库标记、创建时间与修改时间；支持折叠/展开与滚动优化。
 - **应用内文件预览**：点击常见类型文件通过系统 Quick Look 预览（文本、图片、PDF、音视频、HTML 等，4 MB 分块读取到临时目录，单文件预览上限 512 MB）；预览弹层带可见关闭按钮；无法内嵌预览的类型提供“用其他 App 打开”。
 - **本机操作与远程操作一致**：iOS 本机界面可直接完成连接、枚举、扫描、可删除项子页面、目录树快捷删除与预览；设备连接、Mac 管理端接入、全局统计与运行日志收敛在应用列表右上角“更多工具”中；同时通过内嵌的加密桥接服务（协议 v2，默认端口 `18787`，被占用时自动切换随机端口并在界面显示）接受已明确配对的 Mac 管理端指令。
@@ -56,7 +58,7 @@
 
 - **发现与连接**：通过 Bonjour（`_sodaclean._tcp`）自动发现局域网内的 iOS 采集端；也可手动输入 iOS 页面显示的 `设备 IP:端口`（默认端口 `18787`）。连接后依次执行 `ping`、设备 `connect`、容器枚举与首个容器自动扫描。
 - **iOS 安装与设备管理**：首次启动时打开“iOS 设备管理”向导，通过 JSON 输出封装本机 `sodaclean-install` CLI（`setup`、`doctor`、`login`、`install`、`status`、`refresh`）；之后可随时从顶部“iOS 设备管理”进入同一页面。支持已连接与离线设备列表、本地按 UDID 保存安装记录与签名到期提醒、自动获取并校验 GitHub 最新 Release 的未签名 IPA；自动生成并仅在本机保存应用标识，不要求用户填写 Team ID 或 Bundle ID；仅保留可选 Apple ID 邮箱，以及安装/重装和一键续签。Apple ID 密码与验证码只通过生成的登录脚本在系统终端输入，App 不提供密码输入框也不保存凭据；账号区域仅支持单个 Apple ID 账号，显示当前已登录邮箱、支持退出登录，内部 Team 标识不会展示给用户。
-- **容器列表**：仅显示 App 容器，逐个通过远程 `size` 指令统计磁盘占用，两端列表按占用大小倒序排列；侧栏显示当前 App 在本机的已删大小。
+- **容器列表**：仅显示 App 主容器，逐个通过远程 `size` 指令统计磁盘占用（合并归属 App Group 数据），两端列表按占用大小倒序排列；侧栏显示当前 App 在本机的已删大小。
 - **目录树**：点击目录懒加载子目录与直接文件（含符号链接目标、数据库标记、创建/修改时间）；每行支持勾选多选，按住 Shift 点击可连续选择；勾选任意层级目录会将其下所有目录与文件显示为已选；固定顶层沙盒目录也可勾选，但目录本身不会被删除。
 - **批量操作**：多选后可在目录树上方批量预览、批量读取到 Mac、批量备份目录、批量删除选中的目录与文件（目录和文件可混合）；右击菜单同样提供对应入口。
 - **快捷删除**：目录与文件行右侧均提供垃圾桶按钮，二次确认后删除并自动重新扫描；沙盒固定目录本身禁用。
@@ -79,7 +81,7 @@
 | 构建环境 | macOS 与 Xcode；工程包含已生成的 `SodaClean.xcodeproj`，修改 `project.yml` 后需要 XcodeGen 重新生成；`SodaCleanMac` 构建阶段会内置安装组件，需要 Go 1.22+，Release 通用包会同时内置 arm64 与 x86_64 架构。构建 Windows 图形界面还需要符合 `tools/sodaclean-install-gui/go.mod` 的 Go 工具链（Go 1.27.3，使用 `mygo` v0.11.1）；CLI 仍只使用 Go 1.22+ 标准库。开发与验证环境为 macOS 26.6.2、Xcode 27.1。 |
 | macOS 管理端运行环境 | macOS 14.0 及以上；开发验证使用 macOS 26.6.2。 |
 | iOS 采集端运行环境 | 最低部署版本 iOS 17.0；支持 iPhone 与 iPad 真机。必须在已签名的真机 App 进程内运行。 |
-| 真机验证情况 | 已在 iPhone 13（iOS 17.4.1）验证自动连接、容器枚举（208 个 App 容器）与扫描完成；开发期间也在 iOS 27.2.1 真机完成过连接与扫描验证。系统补丁状态会影响可用性。 |
+| 真机验证情况 | 已在 iPhone 13（iOS 17.4.1）验证自动连接、容器枚举（数百个 App 容器）与扫描完成；开发期间也在 iOS 27.2.1 真机完成过连接与扫描验证。系统补丁状态会影响可用性。 |
 | 模拟器 | 仅用于编译、界面、协议与单元测试；模拟器不包含真机 XPC 服务、沙盒守护进程与私有框架，无法完成沙盒逃逸授权与真机容器枚举。 |
 | 免 Xcode 安装（普通用户） | macOS 为稳定方案：使用预编译的 `sodaclean-install` 与 `cider`，无需 Xcode、CLT 或 Homebrew；Windows amd64 为实验性方案：推荐普通用户使用单文件 `SodaClean-Windows-amd64.exe` 图形界面（内置 CLI），可检测 VC++ 运行库、Apple 设备驱动与服务，并仅在逐项确认且通过 Windows UAC 授权后安装；尚未在真实 Windows + iPhone 环境完成端到端验收。详见 [docs/install-without-xcode.md](docs/install-without-xcode.md)。 |
 | Windows / Linux（App 本体） | 不支持构建或运行 iOS 采集端与 macOS 管理端；App 本体依赖私有框架、XPC 与 Apple 平台签名机制。Windows 仅可通过实验性安装器图形界面或 CLI 参与签名与安装流程。 |
@@ -235,11 +237,21 @@ bash tools/sodaclean-install-gui/scripts/build-windows.sh
 - Mac：点击顶部“运行日志”按钮打开日志 sheet，查看连接、远程指令与错误信息。
 - 内部日志、协议字段与错误信息保持英文，不随界面语言切换。
 
+## 安全授权
+
+Mac 管理端与 iOS 采集端通过加密且双向认证的 Bridge v2 通道通信，设备访问由 iPhone 上的显式授权控制：
+
+1. **首次连接必须在 iPhone 上批准**：未配对的 Mac 发起连接时，iPhone 必须处于解锁状态且苏打清理在前台；界面会显示 Mac 名称与地址，由用户点击允许或拒绝。配对弹窗 60 秒无操作自动关闭。
+2. **配对即唯一授权**：允许配对后，该 Mac 的公钥保存在 iPhone 本机 Keychain。当前设计只保留这一道连接授权：已配对 Mac 可在允许的容器根目录内读取、扫描、修改、创建和删除，不再重复弹窗申请权限；已配对 Mac 重新连接时沿用同一信任记录。
+3. **撤销授权**：在 iPhone 的“更多工具 → Mac 管理端接入 → 已授权 Mac”中可以查看和撤销已授权 Mac；撤销会立即断开其当前连接，之后需要重新配对。
+4. **仅限可信局域网**：配对没有短码或带外校验，主动中间人可能伪造配对弹窗；请只在可信局域网或隔离网络使用，不要将端口暴露到公网，配对时保持 iOS App 在前台。
+5. **删除确认仍保留**：配对授权不会绕过应用内的清理二次确认、固定沙盒目录保护、路径校验、安全规则和容器根目录策略。
+
 ## 安全边界与删除策略
 
 实现集中在 `SodaClean/Core/HDCleanPolicy.[hm]` 与 `SodaClean/Core/HDCleaner.m`：
 
-1. **允许访问的容器根目录**：`Data/Application`、`Shared/AppGroup`、`Data/PluginKitPlugin`。容器枚举列表仅展示 App 主容器；按显式路径操作其他容器仍受同一策略约束。
+1. **允许访问的容器根目录**：`Data/Application`、`Shared/AppGroup`、`Data/PluginKitPlugin`。应用列表仅展示 App 主容器一次；归属该应用的 App Group 容器会附加到应用上，其占用计入应用总大小，并出现在扫描目录树中不可删除的 `App Group` 分组下。按显式路径操作其他容器仍受同一策略约束。
 2. **根目录与路径校验**：拒绝删除容器根目录本身，拒绝 `..`、绝对相对路径、超深路径以及路径中间组件中的任何符号链接。
 3. **固定顶层目录保护**：仅保护相对容器根目录的一级目录 `Documents`、`Library`、`tmp`、`SystemData`（大小写不敏感）本身；它们自身不可删除，但其下任意嵌套目录与文件均可删除，包括全部数据库文件。
 4. **可删除项规则**：扫描时“可删除项”默认只列出规则命中的文件和目录。内置通用规则按目录名（不区分大小写）命中 `caches`、`cache`、`tmp`、`temp`、`logs`、`log`、`.cache`、`.tmp` 的目录筛选候选，最上层匹配目录作为候选，嵌套在其他候选内的子目录不会重复统计；在线规则可补充或排除文件和目录。
@@ -277,7 +289,7 @@ bash tools/sodaclean-install-gui/scripts/build-windows.sh
 - **避免让 AI 直接操作数据**：面向数据读取、导出与清理的 CLI 与 MCP 天然适合被 AI Agent、脚本或自动化流水线调用。一旦接入模型，模型可能读取完整文件内容、将其带入上下文或上传到云端进行分析；日志、提示词、引用片段和第三方模型服务都可能造成二次留存与泄漏。
 - **降低误操作与越权风险**：自动化调用缺少人工判断，容易把数据库、聊天媒体或账号配置误认为“缓存”，也可能在提示注入、循环重试或错误参数下执行批量删除；本项目中的删除不可逆。
 - **坚持人工确认（human-in-the-loop）**：所有清理与删除都必须由人在图形界面中主动选择、核对目录清单、完成二次确认；备份、恢复、预览与删除统计也只保留在本机。
-- **避免扩大攻击面**：桥接协议仅用于同一局域网内已明确配对的 Mac 管理端图形界面与 iOS 采集端之间的通信，使用 X25519 会话协商、ChaChaPoly 加密和双向认证；写入/删除还需要在 iPhone 上单独授权并再次确认。仍不应作为公开自动化接口暴露，也不应被封装为 AI 工具、远程服务或上传通道。
+- **避免扩大攻击面**：桥接协议仅用于同一局域网内已明确配对的 Mac 管理端图形界面与 iOS 采集端之间的通信，使用 X25519 会话协商、ChaChaPoly 加密和双向认证；iPhone 上的配对批准是唯一桥接授权，配对后该 Mac 可读取、修改和删除而不再重复弹窗，可随时在 iPhone 撤销授权，应用内删除仍保留本身的二次确认。仍不应作为公开自动化接口暴露，也不应被封装为 AI 工具、远程服务或上传通道。
 
 如果你基于 AGPL-3.0 进行二次开发，请同样谨慎：不要为了方便而将本项目包装成让 AI 自主读取、上传、分析或删除设备数据的 MCP/CLI 服务；如确有自动化需求，应将操作限制在用户明确知情、人工确认、数据最小化且仅本机处理的范围内。
 
@@ -396,10 +408,10 @@ cd tools/sodaclean-install-gui && go test ./... -count=1
 - `MacClientTests`：真实 TCP 连接 v2 加密 Mock Server，覆盖握手/授权、连接、ping、设备 connect、状态与断开、`discover` 过滤 App 容器与异步 `size`、自动扫描、目录树懒加载与断开清理、预览格式分类与 App 内预览/临时文件清理、多选预览与批量读取、目录与文件混合批量删除、目录备份（清单、payload、目录与符号链接）、大文件分块备份与恢复、恢复校验失败、删除大小统计与持久化、Shift 范围选择。
 - `IOSDeviceSetupTests`：`doctor --json` / `status --json` 解码（含设备安装状态检测字段）、按 UDID 安装记录读写、安装/续签/登录参数构造（不含密码）、到期状态计算与 CLI 可执行文件查找。
 - `Mac App iOS 设备管理`：Debug 构建已通过界面截图验证首次启动向导与顶部常驻入口；GUI 内实际安装/续签仍需解锁设备与用户本人 Apple ID。
-- `tools/sodaclean-install/main_test.go`：覆盖平台资源哈希固定、Apple ID 参数不含密码、设备 UDID 解析与错误、下载与 SHA256 校验、tar.gz/zip 解压、cider 下载/强制更新、doctor/login/install/refresh/status/team/trust 流程、依赖 JSON/确认/取消/非交互行为、JSON 输出、按 UDID 的状态持久化与迁移、cider 修复与退出码；Windows 标签测试覆盖依赖探测、数字签名失败、UAC 取消与服务启动（本地交叉编译，CI 在 Windows 上执行）。
-- `tools/sodaclean-install-gui/app_test.go` 与 `system_windows_test.go`：mygo 无头界面/模型测试覆盖登录脚本转义加固、安装/续签/依赖参数不含凭据、记录存储与状态合并、登录轮询、设备选择与离线到期提醒、IPA 选择持久化、依赖确认默认取消、刷新失败状态清理、界面可见文案脱敏，以及 Windows 内嵌 CLI 释放。
+- `tools/sodaclean-install/main_test.go` / `release_test.go`：覆盖平台资源哈希固定、Apple ID 参数不含密码、设备 UDID 解析与错误、下载与 SHA256 校验、tar.gz/zip 解压、cider 下载/强制更新、最新 Release IPA 解析（digest、`.sha256`、`SHA256SUMS`，只接受 `SodaClean-unsigned.ipa`、拒绝旧版资产名）、doctor/login/install/refresh/status/team/trust 流程、依赖 JSON/确认/取消/非交互行为、JSON 输出、按 UDID 的状态持久化与迁移、cider 修复与退出码；Windows 标签测试覆盖依赖探测、数字签名失败、UAC 取消与服务启动（本地交叉编译，CI 在 Windows 上执行）。
+- `tools/sodaclean-install-gui/app_test.go` 与 `system_windows_test.go`：mygo 无头界面/模型测试覆盖登录脚本转义加固、安装/续签/依赖参数不含凭据、记录存储与状态合并、登录轮询、设备选择与离线到期提醒、自动获取最新 Release IPA 且不显示手动 IPA 选择控件、依赖确认默认取消、刷新失败状态清理、界面可见文案脱敏，以及 Windows 内嵌 CLI 释放。
 
-开发验证时 iOS 测试 91 个、Mac 测试 45 个全部通过，包含桥接握手、加密帧、信任记录、v2 Mock 客户端与 iOS 设备安装管理覆盖。模拟器测试不覆盖真机 XPC 连接、沙盒逃逸授权、相机扫码和真实网络规则拉取。免 Xcode 安装 CLI 的 macOS 真机签名安装需要用户本人使用自己的 Apple ID 与解锁设备完成；Windows 图形界面已通过无头测试、Windows 交叉编译与本地单文件 exe 构建验证，真实 Windows + iPhone 环境下的端到端签名、UAC 依赖安装与续签仍需在 Windows 机器上验证；已验证的部分与未验收边界见 [docs/install-without-xcode.md](docs/install-without-xcode.md)。
+开发验证时 iOS 测试 96 个、Mac 测试 46 个全部通过，包含桥接握手、加密帧、信任记录、v2 Mock 客户端、App Group 统计、权限简化与 iOS 设备安装管理覆盖。模拟器测试不覆盖真机 XPC 连接、沙盒逃逸授权、相机扫码和真实网络规则拉取。免 Xcode 安装 CLI 的 macOS 真机签名安装需要用户本人使用自己的 Apple ID 与解锁设备完成；Windows 图形界面已通过无头测试、Windows 交叉编译与本地单文件 exe 构建验证，真实 Windows + iPhone 环境下的端到端签名、UAC 依赖安装与续签仍需在 Windows 机器上验证；已验证的部分与未验收边界见 [docs/install-without-xcode.md](docs/install-without-xcode.md)。
 
 ## 常见问题
 
